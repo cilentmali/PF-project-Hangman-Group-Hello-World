@@ -18,7 +18,7 @@ void loadfile() {
 using namespace std;
 int main() {
 
-    cout << "Hello world!" << endl;
-    cout << "ggs";
+    cout << "Lets Start Hangman" << endl;
+    cout << "goooooo";
     return 0;
 }
