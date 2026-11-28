@@ -3,6 +3,7 @@
 #include <fstream>
 #include <ctime>
 #include <iomanip>
+using namespace std;
 /*
 *3. Phase 1: Foundation
 A working core that already runs: the program must compile, start and demonstrate every deliverable below.
@@ -12,10 +13,10 @@ A working core that already runs: the program must compile, start and demonstrat
 4. Gallows drawing: An ASCII drawing with 7 stages (0 to 6 wrong guesses) shown after every guess.
 5. Win, loss and whole-word guess: Win when all letters are revealed, lose at 6 wrong guesses (show the word). A whole-word guess wins at once if right and costs 2 wrong guesses if wrong.
 */
-void loadfile() {
+void loadfile( string category) {
    // based on catgory , load file accordingly,convert to uppercase,skip lines which are invalid ie empty lines or containg charecters not in alphabet
 }
-using namespace std;
+
 int main() {
 
     cout << "Lets Start Hangman" << endl;
