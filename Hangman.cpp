@@ -1,8 +1,10 @@
+#include <cstring>
 #include <iostream>
 #include <string>
 #include <fstream>
 #include <ctime>
 #include <iomanip>
+using namespace std;
 /*
 *3. Phase 1: Foundation
 A working core that already runs: the program must compile, start and demonstrate every deliverable below.
@@ -12,13 +14,82 @@ A working core that already runs: the program must compile, start and demonstrat
 4. Gallows drawing: An ASCII drawing with 7 stages (0 to 6 wrong guesses) shown after every guess.
 5. Win, loss and whole-word guess: Win when all letters are revealed, lose at 6 wrong guesses (show the word). A whole-word guess wins at once if right and costs 2 wrong guesses if wrong.
 */
-void loadfile() {
+struct Word{
+    string category;
+    string word;
+};
+void loadfile(Word words[],int &count) {
    // based on catgory , load file accordingly,convert to uppercase,skip lines which are invalid ie empty lines or containg charecters not in alphabet
-}
+    ifstream file("words.txt");
+    if (!file) {
+        cout << "Error opening file" << endl;
+        return ;
+    }
+        string line;
+        int lineno=0;
+        while (getline(file, line)) {
+            lineno++;
+            int pos=-1;
+            for (int i = 0; i < line.length(); i++) {
+                if (line[i] == ':') {
+                    pos = i;
+                    break;
+                }
+            }
+            if (pos == -1) {
+                cout <<"Invalid Line "<< lineno << endl;
+                continue;
+            }
+            string cat;
+            string word;
+            for (int i = 0; i < pos; i++) {
+                cat += line[i];
+            }
+            for (int i = pos + 1; i < line.length(); i++) {
+                word += line[i];
+            }
+            if (cat==""||word=="") {
+                cout <<"Invalid line "<<lineno<< endl;
+                continue;
+            }
+            bool valid = true;
+            for (int i = 0; i < cat.length(); i++) {
+                if (!(cat[i] >= 'a' && cat[i] <= 'z')&& !(cat[i] >= 'A' && cat[i] <= 'Z')) {
+                    valid = false;
+                    break;
+                }
+            }
+            for (int i = 0; i < word.length(); i++) {
+                if (word[i] >= 'a' && word[i] <= 'z') {
+                    word[i] = word[i] - 32;
+                }
+                if (word[i] < 'A' || word[i] > 'Z') {
+                    valid = false;
+                    break;
+                }
+            }
+            if (valid==false) {
+                cout<<"invalid line "<<lineno<< endl;
+                continue;
+            }
+            if (count==500) {
+                cout <<"Word storage is full"<<endl;
+                break;
+            }
+            words[count].category = cat;
+            words[count].word = word;
+            count++;
+        }
+
+file.close();
+        }
+
+
 using namespace std;
 int main() {
-
-    cout << "Lets Start Hangman" << endl;
-    cout << "goooooo";
+Word words[500];
+        int count=0;
+    loadfile(words, count);
+    cout << "Total Words:"<< count << endl;
     return 0;
 }
