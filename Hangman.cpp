@@ -84,12 +84,38 @@ void loadfile(Word words[],int &count) {
 file.close();
         }
 
+void showcategory(Word words[],int count) {
+    string cat[500];
+    int wordscount[500]={0};
+    int categorycount=0;
+    for (int i = 0; i < count; i++) {
+        bool found = false;
+        for (int j = 0; j <  categorycount; j++) {
+         if (words[i].category == cat[j]) {
+             wordscount[j]++;
+             found = true;
+             break;
+         }
+        }
+        if (found == false) {
+            cat[categorycount] = words[i].category;
+            wordscount[categorycount]=1;
+            categorycount++;
+        }
+    }
+cout<<"available categories "<<endl;
+    for (int i = 0; i < categorycount; i++) {
+        cout << i + 1 << ". " << cat[i]
+                 << " (" << wordscount[i] << " words)" << endl;
+    }
 
-using namespace std;
+
+}
 int main() {
 Word words[500];
         int count=0;
     loadfile(words, count);
     cout << "Total Words:"<< count << endl;
+    showcategory(words, count);
     return 0;
 }
