@@ -111,6 +111,24 @@ cout<<"available categories "<<endl;
 
 
 }
+void selectWord(Word words[], int count, string &secretWord,string &pattern) {
+ if (count == 0) {
+     cout << "No word Available" << endl;
+     return;
+ }
+
+    showcategory(words, count);
+
+     
+    // Ask player to select category
+
+    // Count matching words
+
+    // Select random word
+
+    // Generate underscores
+
+}
 int main() {
 Word words[500];
         int count=0;
