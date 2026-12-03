@@ -4,6 +4,7 @@
 #include <fstream>
 #include <ctime>
 #include <iomanip>
+#include <cstdlib>
 using namespace std;
 /*
 *3. Phase 1: Foundation
@@ -118,18 +119,67 @@ void selectWord(Word words[], int count, string &secretWord,string &pattern) {
  }
 
     showcategory(words, count);
+string cat[500];
+    int categorycount=0;
+for (int i = 0; i < count; i++) {
+    bool found = false;
+    for (int j = 0; j <  categorycount; j++) {
+        if (words[i].category == cat[j]) {
+            found = true;
+            break;
+        }
+    }
 
-     
+    if (found == false) {
+        cat [categorycount] = words[i].category;
+        categorycount++;
+    }
+}
     // Ask player to select category
+    cout << categorycount+1<< ".Random category" << endl;
+    int choice;
+    cout << "Enter your choice for category"<<endl;
+    cin >> choice;
+    while (choice<1 || choice>categorycount+1) {
+        cout << "Invalid  category choice"<<endl;
+    }
+string selectedCategory;
+  if (choice== categorycount+1) {
+      int randomcategory;
+      randomcategory = rand() % categorycount;
+      selectedCategory = cat[randomcategory];
+  }
+    else {
+        selectedCategory = cat[choice-1];
+    }
+cout << "selected categry is "<< selectedCategory << endl;
+ int total =0;
+    for (int i = 0; i < count; i++) {
+        if (words[i].category == selectedCategory) {
+            total++;//agr same category ha phir
+        }
+    }
+int randomindex = rand() % total;
+    int current =0;
+    for (int i = 0; i < count; i++) {
+        if (words[i].category == selectedCategory) {
+            if (current == randomindex) {
+                secretWord = words[i].word;
+                break;
+            }
+            current++;
+        }
 
-    // Count matching words
+    }
+pattern = "";
+    for (int i = 0; i < secretWord.length(); i++) {
+        pattern += "_";
+    }
 
-    // Select random word
-
-    // Generate underscores
 
 }
 int main() {
+    srand(time(0));//for select words
 Word words[500];
         int count=0;
     loadfile(words, count);
