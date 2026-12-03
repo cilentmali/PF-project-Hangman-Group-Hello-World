@@ -188,7 +188,77 @@ bool guessletter(char letter,string word,string pattern) {
     }
 return found;
 }
-int main() {
+void drawHangman(int wronggusses) {
+string stages[] ={
+    R"(
+    |   |
+        |
+        |
+        |
+        |
+   ========== )",
+     R"(
+    |   |
+    O   |
+        |
+        |
+        |
+   ========== )",
+     R"(
+    |   |
+    O   |
+    |   |
+        |
+        |
+   ========== )",
+     R"(
+    |   |
+    O   |
+   /|   |
+        |
+        |
+   ========== )",
+     R"(
+    |   |
+    O   |
+   /|\  |
+        |
+        |
+   ========== )",
+     R"(
+    |   |
+    O   |
+   /|\  |
+        |
+        |
+   ========== )",
+     R"(
+    |   |
+    O   |
+   /|\  |
+   /    |
+        |
+   ========== )",
+     R"(
+    |   |
+    O   |
+   /|\  |
+   / \  |
+        |
+   ========== )",
+};
+cout << stages[wronggusses] << endl;
+
+
+
+
+
+
+
+
+
+}
+int main1() {
     srand(time(0));//for select words
 Word words[500];
         int count=0;
