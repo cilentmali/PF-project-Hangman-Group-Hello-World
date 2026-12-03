@@ -178,6 +178,16 @@ pattern = "";
 
 
 }
+bool guessletter(char letter,string word,string pattern) {
+    bool found = false;
+    for (int i = 0; i < word.length(); i++) {
+        if (letter == word[i]) {
+            pattern[i] = letter;
+            found = true;
+        }
+    }
+return found;
+}
 int main() {
     srand(time(0));//for select words
 Word words[500];
