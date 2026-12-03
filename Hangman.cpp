@@ -191,61 +191,69 @@ return found;
 void drawHangman(int wronggusses) {
 string stages[] ={
     R"(
+   -------
     |   |
         |
         |
         |
         |
-   ========== )",
+============= )",
      R"(
+   -------
     |   |
     O   |
         |
         |
         |
-   ========== )",
+============= )",
      R"(
+  --------
     |   |
     O   |
     |   |
         |
         |
-   ========== )",
+============= )",
      R"(
+   -------
     |   |
     O   |
    /|   |
         |
         |
-   ========== )",
+============= )",
      R"(
+   -------
     |   |
     O   |
    /|\  |
         |
         |
-   ========== )",
+============= )",
      R"(
+    -------
     |   |
     O   |
    /|\  |
         |
         |
-   ========== )",
+============= )",
      R"(
+  --------
     |   |
     O   |
    /|\  |
    /    |
         |
-   ========== )",
+============= )",
      R"(
+  --------
     |   |
     O   |
    /|\  |
    / \  |
         |
-   ========== )",
+============= )",
 };
 cout << stages[wronggusses] << endl;
 
@@ -258,12 +266,13 @@ cout << stages[wronggusses] << endl;
 
 
 }
-int main1() {
+int main() {
     srand(time(0));//for select words
 Word words[500];
         int count=0;
     loadfile(words, count);
     cout << "Total Words:"<< count << endl;
     showcategory(words, count);
+    drawHangman(3);
     return 0;
 }
