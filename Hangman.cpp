@@ -266,6 +266,29 @@ cout << stages[wronggusses] << endl;
 
 
 }
+void playgame(string secretWord,string pattern) {
+string guessletter="";
+    string wrongletter="";
+    int wronggusses=0;
+    while (pattern != secretWord && wronggusses < 6) {
+        cout<<"\nWord: ";
+        for (int i = 0; i < pattern.length(); i++) {
+            cout << pattern[i] << " ";
+        }
+        cout<<"\nWrong Letters: "<< wrongletter << endl;
+        cout <<"Wrong guesses: "<< wronggusses << endl;
+        string input = "";
+        cout << "Enter a word: ";
+        if (cin>>input) {
+            return;
+        }
+        if (input.length()!= 1) {
+            cout << "Enter only 1 word!: ";
+            continue;
+        }
+        
+    }
+}
 int main() {
     srand(time(0));//for select words
 Word words[500];
