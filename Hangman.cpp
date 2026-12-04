@@ -178,7 +178,7 @@ pattern = "";
 
 
 }
-bool guessletter(char letter,string word,string pattern) {
+bool guessletter(char letter,string word,string &pattern) {
     bool found = false;
     for (int i = 0; i < word.length(); i++) {
         if (letter == word[i]) {
@@ -267,7 +267,7 @@ cout << stages[wronggusses] << endl;
 
 }
 void playgame(string secretWord,string pattern) {
-string guessletter="";
+string guessedletter="";
     string wrongletter="";
     int wronggusses=0;
     while (pattern != secretWord && wronggusses < 6) {
@@ -279,15 +279,50 @@ string guessletter="";
         cout <<"Wrong guesses: "<< wronggusses << endl;
         string input = "";
         cout << "Enter a word: ";
-        if (cin>>input) {
+        if (!(cin>>input)) {
             return;
         }
         if (input.length()!= 1) {
             cout << "Enter only 1 word!: ";
             continue;
         }
-        
+      char letter=input[0];
+        if (letter>='a' && letter<='z') {
+            letter = letter - 32;
+        }
+        if (letter < 'A' || letter > 'Z') {
+            cout << "Invalid letter!" << endl;
+            continue;
+        }
+        bool repeat = false;
+        for (int i = 0; i < guessedletter.length(); i++) {
+            if (guessedletter[i] == letter) {
+                repeat = true;
+                break;
+            }
+        }
+        if (repeat==true) {
+            cout<<"You already guessed letter!"<<endl;
+            continue;
+        }
+        guessedletter += letter;
+        if (guessletter(letter,secretWord,pattern)) {
+      cout<<"Correct Guess!"<<endl;
+        }
+        else {
+            cout<<"Wrong Guess!"<<endl;
+            wrongletter+=letter;
+            wronggusses++;
+        }
+drawHangman(wronggusses);
     }
+    if (pattern == secretWord) {
+        cout << "Congratulations! You won!" << endl;
+    }
+    else {
+        cout << "You lost!" << endl;
+    }
+    cout << "Secret Word: " << secretWord << endl;
 }
 int main() {
     srand(time(0));//for select words
@@ -297,5 +332,12 @@ Word words[500];
     cout << "Total Words:"<< count << endl;
     showcategory(words, count);
     drawHangman(3);
+    string secretWord;
+    string pattern;
+
+    selectWord(words, count, secretWord, pattern);
+
+    playgame(secretWord, pattern);
+
     return 0;
 }
