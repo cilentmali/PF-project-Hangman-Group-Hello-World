@@ -24,6 +24,7 @@ void loadfile(Word words[],int &count) {
     ifstream file("words.txt");
     if (!file) {
         cout << "Error opening file" << endl;
+        system("cd");
         return ;
     }
         string line;
@@ -278,12 +279,12 @@ string guessedletter="";
         cout<<"\nWrong Letters: "<< wrongletter << endl;
         cout <<"Wrong guesses: "<< wronggusses << endl;
         string input = "";
-        cout << "Enter a word: ";
+        cout << "Enter a letter: ";
         if (!(cin>>input)) {
             return;
         }
         if (input.length()!= 1) {
-            cout << "Enter only 1 word!: ";
+            cout << "Enter only 1 letter: ";
             continue;
         }
       char letter=input[0];
@@ -325,18 +326,23 @@ drawHangman(wronggusses);
     cout << "Secret Word: " << secretWord << endl;
 }
 int main() {
-    srand(time(0));//for select words
-Word words[500];
-        int count=0;
+    srand(time(0));
+
+    Word words[500];
+    int count = 0;
+
     loadfile(words, count);
-    cout << "Total Words:"<< count << endl;
-    showcategory(words, count);
-    drawHangman(3);
+    cout << "Total Words: " << count << endl;
+
+    if (count == 0) {
+        cout << "No valid words found. Check words.txt and try again." << endl;
+        return 1;
+    }
+
     string secretWord;
     string pattern;
 
     selectWord(words, count, secretWord, pattern);
-
     playgame(secretWord, pattern);
 
     return 0;
