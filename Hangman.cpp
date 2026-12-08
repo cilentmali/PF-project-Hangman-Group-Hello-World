@@ -84,7 +84,7 @@ void loadfile(Word words[],int &count) {
         }
 
 file.close();
-        }
+        }//hammad
 
 void showcategory(Word words[],int count) {
     string cat[500];
@@ -112,7 +112,7 @@ cout<<"available categories "<<endl;
     }
 
 
-}
+}//hammad
 void selectWord(Word words[], int count, string &secretWord,string &pattern) {
  if (count == 0) {
      cout << "No word Available" << endl;
@@ -178,7 +178,7 @@ pattern = "";
     }
 
 
-}
+}//ismail
 bool guessletter(char letter,string word,string &pattern) {
     bool found = false;
     for (int i = 0; i < word.length(); i++) {
@@ -188,7 +188,7 @@ bool guessletter(char letter,string word,string &pattern) {
         }
     }
 return found;
-}
+}//Ismail
 void drawHangman(int wronggusses) {
 string stages[] ={
     R"(
@@ -259,7 +259,7 @@ cout << stages[wronggusses] << endl;
 
 
 
-}
+}//Ismail
 void playgame(string secretWord,string pattern) {
 string guessedletter="";
     string wrongletter="";
@@ -317,7 +317,7 @@ drawHangman(wronggusses);
         cout << "You lost!" << endl;
     }
     cout << "Secret Word: " << secretWord << endl;
-}
+}//hammad
 int main() {
     srand(time(0));
 

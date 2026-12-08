@@ -1,3 +1,7 @@
 Animals:LION
 Animals:TIGER
 Animals:ELEPHANT
+Powers:FIre
+Powers:Water
+Powers:earth
+Powers:Air
