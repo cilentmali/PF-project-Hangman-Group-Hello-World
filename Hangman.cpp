@@ -15,6 +15,14 @@ A working core that already runs: the program must compile, start and demonstrat
 4. Gallows drawing: An ASCII drawing with 7 stages (0 to 6 wrong guesses) shown after every guess.
 5. Win, loss and whole-word guess: Win when all letters are revealed, lose at 6 wrong guesses (show the word). A whole-word guess wins at once if right and costs 2 wrong guesses if wrong.
 */
+/*4. Phase 2: Completion
+Finish all remaining requirements and make the program robust. Everything from Phase 1 must still work.
+6. Two-player mode: Player 1 types the secret word with the typed characters hidden (shown as *), validated as letters only, and an optional category; player 2 then guesses.
+7. Computer guesser: A mode where the computer guesses a word chosen by the program or typed by the player, using the frequency rule in the scope note and showing how many words are still possible before each guess.
+8. Hints: A "hint" command that reveals one hidden letter at the cost of one wrong guess, not allowed when only one wrong guess is left.
+9. Statistics and high scores: Save games played, wins, best streak and a top-5 score table (score = 10 x word length + 20 x wrong guesses left) to a file, and show them from the menu.
+10. Robustness and complete demo: Menu (play, choose category, two players, computer guesser, statistics, quit), input validation everywhere, a missing or empty word file, and a complete demo.
+*/
 struct Word{
     string category;
     string word;
@@ -140,9 +148,11 @@ for (int i = 0; i < count; i++) {
     cout << categorycount+1<< ".Random category" << endl;
     int choice;
     cout << "Enter your choice for category"<<endl;
-    cin >> choice;
+
     while (choice<1 || choice>categorycount+1) {
+        cin >> choice;
         cout << "Invalid  category choice"<<endl;
+
     }
 string selectedCategory;
   if (choice== categorycount+1) {
