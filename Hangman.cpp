@@ -5,6 +5,8 @@
 #include <ctime>
 #include <iomanip>
 #include <cstdlib>
+#include <conio.h>
+#include <cctype>
 using namespace std;
 /*
 *3. Phase 1: Foundation
@@ -328,25 +330,114 @@ drawHangman(wronggusses);
     }
     cout << "Secret Word: " << secretWord << endl;
 }//hammad
+string getsecretWord(string &category) {
+    string secretWord = "";
+    cout << "Player 1 enter word: ";
+    while (true) {
+      int ch = _getch();//getch is used to get a char without showing it on the screec
+        if (ch == 13) {//enter key
+            if (secretWord.length() == 0) {
+                cout << "No word entered." << endl;
+                continue;
+            }
+            cout <<endl;
+            break;
+        }
+        else if ((ch>=65 && ch <= 90) || (ch>=97 && ch <= 122)) //this range checks in ascii wether it is a alpahbet
+        {
+            if (ch>=97 && ch <= 122) {
+                ch = ch - 32;
+            }
+            secretWord += ch;
+            cout << "*";
+        }
+
+
+
+    }
+    cout << "Enter Catogry";
+    getline(cin,category);//not optional L0L
+    return secretWord;
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+void twoPlayerMode() {
+    string secretWord;
+    string pattern;
+    string category;
+    secretWord = getsecretWord(category);
+
+for (int i = 0; i < secretWord.length(); i++) {
+    pattern += "_";
+}
+cout <<"Cateogry is :" << category << endl;
+    cout <<"player 2 turn";
+    playgame(secretWord, pattern);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
 int main() {
     srand(time(0));
 
     Word words[500];
-    int count = 0;
+    int count =0;
+    int choice;
+    loadfile(words,count);
+    cout << "Total words: " << count << endl;
+    do {
+        cout << "1.Single Player"<<endl;
+        cout << "2.Two Player"<<endl;
+        cout <<"3.Quit"<<endl;
+        cout << "Enter your choice: ";
+        cin >> choice;
+        if (choice == 1) {
+            if (count == 0) {
+                cout << "No words Available"<< endl;
+                continue;
+            }
+            string secretWord;
+            string pattern;
 
-    loadfile(words, count);
-    cout << "Total Words: " << count << endl;
+            selectWord(words,count,secretWord,pattern);
+            playgame(secretWord,pattern);
 
-    if (count == 0) {
-        cout << "No valid words found. Check words.txt and try again." << endl;
-        return 1;
-    }
+        }
+        else if (choice == 2) {
+            cin.ignore(10000,'\n');
+            twoPlayerMode();
+        }
+        else if (choice == 3) {
+            cout << "Ended"<< endl;
+        }
 
-    string secretWord;
-    string pattern;
 
-    selectWord(words, count, secretWord, pattern);
-    playgame(secretWord, pattern);
+
+
+
+    }while (choice != 3);
 
     return 0;
 }
