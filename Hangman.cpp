@@ -6,7 +6,6 @@
 #include <iomanip>
 #include <cstdlib>
 #include <conio.h>
-#include <cctype>
 using namespace std;
 /*
 *3. Phase 1: Foundation
@@ -29,12 +28,19 @@ struct Word{
     string category;
     string word;
 };
+struct Stats {
+    int games = 0;
+    int wins = 0;
+    int streak = 0;
+    int beststreak = 0;
+};
+
+Stats st;
 void loadfile(Word words[],int &count) {
    // based on catgory , load file accordingly,convert to uppercase,skip lines which are invalid ie empty lines or containg charecters not in alphabet
     ifstream file("words.txt");
     if (!file) {
         cout << "Error opening file" << endl;
-        system("cd");
         return ;
     }
         string line;
@@ -263,15 +269,45 @@ string stages[] ={
 };
 cout << stages[wronggusses] << endl;
 
-
-
-
-
-
-
-
-
 }//Ismail
+void hint(string secretWord,string &pattern,int &wronggusses,string &guessedletter) {
+    if (wronggusses >= 5) {
+        cout<<"Hint not Allowed"<<endl;
+        return;
+    }
+    for (int i = 0; i < pattern.length(); i++) {
+        if (pattern[i] == '_') {
+            char letter = secretWord[i];
+            guessletter(letter,secretWord,pattern);
+            guessedletter += letter;
+            wronggusses++;
+            cout<<"Hint: "<<letter<<endl;
+            break;
+        }
+    }
+}
+void updateStats(bool win, int length, int wronggusses) {
+
+    st.games++;
+
+    if (win == true) {
+
+        st.wins++;
+        st.streak++;
+
+        if (st.streak > st.beststreak) {
+            st.beststreak = st.streak;
+        }
+
+        int score = 10 * length + 20 * (6 - wronggusses);
+
+        cout << "Your Score: " << score << endl;
+    }
+
+    else {
+        st.streak = 0;
+    }
+}
 void playgame(string secretWord,string pattern) {
 string guessedletter="";
     string wrongletter="";
@@ -284,9 +320,15 @@ string guessedletter="";
         cout<<"\nWrong Letters: "<< wrongletter << endl;
         cout <<"Wrong guesses: "<< wronggusses << endl;
         string input = "";
-        cout << "Enter a letter: ";
+        cout << "Enter a letter or type hint: ";
         if (!(cin>>input)) {
             return;
+        }
+        if (input == "hint" || input == "HINT") {
+            hint(secretWord, pattern, wronggusses, guessedletter);
+
+            drawHangman(wronggusses);
+            continue;
         }
         if (input.length()!= 1) {
             cout << "Enter only 1 letter: ";
@@ -324,10 +366,15 @@ drawHangman(wronggusses);
     }
     if (pattern == secretWord) {
         cout << "Congratulations! You won!" << endl;
+
+        updateStats(true, secretWord.length(), wronggusses);
     }
     else {
         cout << "You lost!" << endl;
+
+        updateStats(false, secretWord.length(), wronggusses);
     }
+
     cout << "Secret Word: " << secretWord << endl;
 }//hammad
 string getsecretWord(string &category) {
@@ -360,17 +407,6 @@ string getsecretWord(string &category) {
     return secretWord;
 
 
-
-
-
-
-
-
-
-
-
-
-
 }
 void twoPlayerMode() {
     string secretWord;
@@ -399,6 +435,8 @@ cout <<"Cateogry is :" << category << endl;
 
 
 }
+
+
 int main() {
     srand(time(0));
 
@@ -430,12 +468,11 @@ int main() {
             twoPlayerMode();
         }
         else if (choice == 3) {
-            cout << "Ended"<< endl;
+            cout << "Games Played: " << st.games << endl;
+            cout << "Games Won: " << st.wins << endl;
+            cout << "Best Streak: " << st.beststreak << endl;
+            cout << "Game Ended" << endl;
         }
-
-
-
-
 
     }while (choice != 3);
 
