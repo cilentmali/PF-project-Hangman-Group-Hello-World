@@ -156,10 +156,11 @@ for (int i = 0; i < count; i++) {
     cout << categorycount+1<< ".Random category" << endl;
     int choice;
     cout << "Enter your choice for category"<<endl;
-
+    cin >> choice;
     while (choice<1 || choice>categorycount+1) {
-        cin >> choice;
         cout << "Invalid  category choice"<<endl;
+        cin >> choice;
+
 
     }
 string selectedCategory;
