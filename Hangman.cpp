@@ -33,6 +33,7 @@ struct Stats {
     int wins = 0;
     int streak = 0;
     int beststreak = 0;
+    int scores[5]={0};
 };
 
 Stats st;
@@ -287,6 +288,36 @@ void hint(string secretWord,string &pattern,int &wronggusses,string &guessedlett
         }
     }
 }
+void highscore(int score) {
+    if (score > st.scores[4]) {
+        st.scores[4] = score;
+        for (int i = 4; i > 0; i--) {
+            if (st.scores[i] > st.scores[i-1]) {
+                int temp = st.scores[i];
+                st.scores[i] = st.scores[i-1];
+                st.scores[i-1] = temp;
+            }
+            else {
+                break;
+            }
+        }
+    }
+}
+void savestats() {
+    ofstream file("stats.txt");
+    if (!file) {
+        cout<<"Save stats file not found"<<endl;
+        return;
+    }
+    file << st.games << endl;
+    file << st.wins << endl;
+    file << st.streak << endl;
+    file << st.beststreak << endl;
+    for (int i = 0; i < 5; i++) {
+        file << st.scores[i] << endl;
+    }
+
+}
 void updateStats(bool win, int length, int wronggusses) {
 
     st.games++;
@@ -303,11 +334,13 @@ void updateStats(bool win, int length, int wronggusses) {
         int score = 10 * length + 20 * (6 - wronggusses);
 
         cout << "Your Score: " << score << endl;
+        highscore(score);
     }
 
     else {
         st.streak = 0;
     }
+    savestats();
 }
 void playgame(string secretWord,string pattern) {
 string guessedletter="";
