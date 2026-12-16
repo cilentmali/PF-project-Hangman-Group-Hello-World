@@ -159,7 +159,7 @@ for (int i = 0; i < count; i++) {
     cin >> choice;
     while (choice<1 || choice>categorycount+1) {
         cout << "Invalid  category choice"<<endl;
-        cin >> choice;
+        cin >> choice;//fix
 
 
     }
