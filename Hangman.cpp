@@ -436,6 +436,51 @@ cout <<"Cateogry is :" << category << endl;
 
 
 }
+//INSHALLAH THIS WILL WORK
+//computer guesser starts here
+bool filterWords(string candidate, string pattern,string correctletters,string wrongletters) {
+
+
+        for (int i = 0; i < candidate.length(); i++) {
+
+            bool isWrongLetter =
+                wrongletters.find(candidate[i]) != string::npos;
+
+            if (isWrongLetter) {
+                return false;
+            }// reject if the letter is alredy been guessed and is wrong.
+
+            bool isRevealed = pattern[i] != '_';
+
+            if (isRevealed) {
+
+                bool matches = candidate[i] == pattern[i];
+
+                if (!matches) {
+                    return false;
+                }
+            }// is the letter alredy revealed letters
+
+            bool isHidden = pattern[i] == '_';
+
+            if (isHidden) {
+
+                bool alreadyGuessed =
+                    correctletters.find(candidate[i]) != string::npos;
+
+                if (alreadyGuessed) {
+                    return false;
+                }
+            } // Does the candidate have a correctly guessed letter in a hidden position?
+        }
+
+        return true;
+    }
+
+
+
+
+    
 
 
 int main() {
