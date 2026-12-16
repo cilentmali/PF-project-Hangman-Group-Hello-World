@@ -440,15 +440,24 @@ cout <<"Cateogry is :" << category << endl;
 //computer guesser starts here
 bool filterWords(string candidate, string pattern,string correctletters,string wrongletters) {
 
-
+        if (candidate.length() != pattern.length()) {
+            return false;
+        }
         for (int i = 0; i < candidate.length(); i++) {
 
-            bool isWrongLetter =
-                wrongletters.find(candidate[i]) != string::npos;
 
-            if (isWrongLetter) {
-                return false;
-            }// reject if the letter is alredy been guessed and is wrong.
+           bool isWrongletter;//checks if the char is in wrong letter string wrongletter
+          if (      wrongletters.find(candidate[i]) == string::npos) { //.find return an index if it finds that char if it doesnt it returns string::npos
+              isWrongletter = false;
+
+
+          }
+            else {
+                isWrongletter = true;
+                return false;//ye word ko discard ke de ga
+            }
+
+
 
             bool isRevealed = pattern[i] != '_';
 
@@ -456,10 +465,10 @@ bool filterWords(string candidate, string pattern,string correctletters,string w
 
                 bool matches = candidate[i] == pattern[i];
 
-                if (!matches) {
+                if (matches == false) {
                     return false;
                 }
-            }// is the letter alredy revealed letters
+            }// of the candidate letter we check that every letter that has been revealed and pattern are the same
 
             bool isHidden = pattern[i] == '_';
 
@@ -471,7 +480,7 @@ bool filterWords(string candidate, string pattern,string correctletters,string w
                 if (alreadyGuessed) {
                     return false;
                 }
-            } // Does the candidate have a correctly guessed letter in a hidden position?
+            } //reject a candidate if it contains an already correctly guessed letter at a position that is still hidden.
         }
 
         return true;
