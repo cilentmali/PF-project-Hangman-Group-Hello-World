@@ -36,6 +36,7 @@ struct Stats {
     int scores[5]={0};
 };
 
+
 Stats st;
 void loadfile(Word words[],int &count) {
    // based on catgory , load file accordingly,convert to uppercase,skip lines which are invalid ie empty lines or containg charecters not in alphabet
@@ -471,6 +472,10 @@ cout <<"Cateogry is :" << category << endl;
 }
 //INSHALLAH THIS WILL WORK
 //computer guesser starts here
+struct l {
+    char letter;
+    int frequency;
+};
 bool filterWords(string candidate, string pattern,string correctletters,string wrongletters) {
 
         if (candidate.length() != pattern.length()) {
@@ -517,8 +522,64 @@ bool filterWords(string candidate, string pattern,string correctletters,string w
         }
 
         return true;
+    }//Ismail
+char getBestLetter(string candidates[], int candidateCount,
+                   string guessedLetters) {
+
+l arr[26];
+    for (int i = 0; i < 26; i++) {
+        arr[i].letter = 'A'+i;
+        arr[i].frequency = 0;
+
     }
 
+for (int i = 0; i < candidateCount; i++) {
+
+
+    bool alreadycounted[26]= {false};
+    string words = candidates[i];
+    for (int j = 0; j < words.length(); j++) {
+        char letter = words[j];
+        int index = letter - 'A';//letter index ban gya
+        if (guessedLetters.find(letter) == string::npos) {
+           if (alreadycounted[index] == false) {
+               alreadycounted[index] = true;
+               arr[index].frequency++;
+           }
+        }
+        else {
+
+        }
+    }
+
+}
+    l maxf;
+    maxf = arr[0];
+
+    for (int i = 0; i < 26; i++) {
+        if (arr[i].frequency > maxf. frequency) {
+            maxf = arr[i];
+        }
+    }
+return maxf.letter;
+
+
+
+}
+void computerguesser(Word words[], int count, string secretWord) {
+    string Twords[500];
+    string pattern;
+    string correctletters;
+    string wrongletters;
+    string guessedLetters;
+
+    for (int i = 0; i < sizeof(words); i++) {
+        if (filterWords(words[i].word,pattern,correctletters,wrongletters)) {
+            Twords[i] = words[i].word;
+        }
+    }
+
+}
 
 
 
