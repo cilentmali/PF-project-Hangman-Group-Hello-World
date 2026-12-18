@@ -38,9 +38,18 @@ struct Stats {
 
 
 Stats st;
+string language ;
 void loadfile(Word words[],int &count) {
    // based on catgory , load file accordingly,convert to uppercase,skip lines which are invalid ie empty lines or containg charecters not in alphabet
-    ifstream file("words.txt");
+    ifstream file;
+
+
+    if (language == "1") {
+        file.open("words.txt");
+    }
+    else {
+        file.open("german.txt");
+    }
     if (!file) {
         cout << "Error opening file" << endl;
         return ;
@@ -319,6 +328,20 @@ void savestats() {
     }
 
 }
+void loadstat() {
+    ifstream file("stats.txt");
+    if (!file) {
+        cout<<"Save stats file not found"<<endl;
+        return;
+    }
+    file>>st.games;
+    file>>st.wins;
+    file>>st.streak;
+    file>>st.beststreak;
+    for (int i = 0; i < 5; i++) {
+        file >> st.scores[i];
+    }
+}
 void updateStats(bool win, int length, int wronggusses) {
 
     st.games++;
@@ -583,21 +606,41 @@ void computerguesser(Word words[], int count, string secretWord) {
 
 
 
-    
+    void showstats() {
+    cout << "Games Played: " << st.games << endl;
+    cout << "Games Won: " << st.wins << endl;
+    cout << "Games Lost: " << st.games - st.wins << endl;
+    cout << "Best Streak: " << st.beststreak << endl;
+    cout<<"Top 5 scores:"<<endl;
+    for (int i = 0; i < 5; i++) {
+        cout << i+1 << ". " << st.scores[i] << endl;
+    }
+}
 
 
 int main() {
     srand(time(0));
-
+    loadstat();
     Word words[500];
     int count =0;
     int choice;
+    cout << "Select Word Language" << endl;
+    cout << "1. English" << endl;
+    cout << "2. German" << endl;
+    cout << "Enter your choice: ";
+    cin >> language;
+
+    while (language != "1" && language != "2") {
+        cout << "Invalid choice! Enter again: ";
+        cin >> language;
+    }
     loadfile(words,count);
     cout << "Total words: " << count << endl;
     do {
         cout << "1.Single Player"<<endl;
         cout << "2.Two Player"<<endl;
-        cout <<"3.Quit"<<endl;
+        cout <<"3.Statics"<<endl;
+        cout<<"4.Quit"<<endl;
         cout << "Enter your choice: ";
         cin >> choice;
         if (choice == 1) {
@@ -617,13 +660,13 @@ int main() {
             twoPlayerMode();
         }
         else if (choice == 3) {
-            cout << "Games Played: " << st.games << endl;
-            cout << "Games Won: " << st.wins << endl;
-            cout << "Best Streak: " << st.beststreak << endl;
-            cout << "Game Ended" << endl;
+            showstats();
+        }
+        else if (choice == 4) {
+           cout<<"Game Over"<<endl;
         }
 
-    }while (choice != 3);
+    }while (choice != 4);
 
     return 0;
 }
